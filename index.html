@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuidora Imperio - Sistema de Ubicación</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            background-color: #06070d; 
+            color: #ffffff; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, #111424 0%, #06070d 100%);
+        }
+        .login-container {
+            background: rgba(18, 22, 41, 0.75);
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        h2 { margin-top: 0; color: #00f0ff; text-transform: uppercase; letter-spacing: 2px; font-size: 22px; }
+        p { color: #8a94a6; font-size: 14px; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; color: #ff007a; font-size: 12px; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0d111a;
+            border: 1px solid #232d42;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff007a;
+            box-shadow: 0 0 10px rgba(255, 0, 122, 0.4);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #00f0ff, #ff007a);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 0, 122, 0.3);
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.02); }
+        #error-msg { color: #ff3b30; font-size: 14px; margin-top: 15px; display: none; font-weight: 500; }
+        #dashboard-view { display: none; width: 100vw; height: 100vh; background: #06070d; padding: 10px; }
+        iframe { width: 100%; height: 100%; border: none; border-radius: 8px; box-shadow: 0 0 30px rgba(0,240,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE LOGUEO -->
+    <div id="login-block" class="login-container">
+        <h2>🔒 ACCESO PRIVADO</h2>
+        <p>Distribuidora Imperio - Módulo Ubicación</p>
+        
+        <div class="input-group">
+            <label for="username">Usuario Ejecutivo</label>
+            <input type="text" id="username" placeholder="Escribe tu usuario...">
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        
+        <button onclick="checkAccess()">Ingresar al Sistema</button>
+        <div id="error-msg">❌ Credenciales incorrectas. Intente de nuevo.</div>
+    </div>
+
+    <!-- PANTALLA DEL REPORTE -->
+    <div id="dashboard-view">
+        <iframe title="Power BI (modelo)" src="https://app.powerbi.com/view?r=eyJrIjoiMjc2MTM1Y2YtN2E0OS00MmYzLWIyYTYtZGNjZTAyNWYzMjRiIiwidCI6ImNmYmQ4OGI0LTk0YmMtNGZiYS05OGJkLTY0ZDA3MjYzOTRhMyIsImMiOjR9" allowFullScreen="true"></iframe>
+    </div>
+
+    <script>
+        function checkAccess() {
+            var u = document.getElementById("username").value;
+            var p = document.getElementById("password").value;
+            
+            // TUS CREDENCIALES ASIGNADAS (Puedes cambiarlas aquí)
+            if(u === "admin" && p === "Imperio2026") {
+                document.getElementById("login-block").style.display = "none";
+                document.body.style.display = "block"; 
+                document.getElementById("dashboard-view").style.display = "block";
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
